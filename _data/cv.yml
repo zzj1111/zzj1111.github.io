@@ -19,7 +19,7 @@ cv:
         summary: "Advisor: [Prof. Mingyi Hong](https://people.ece.umn.edu/~mhong/mingyi.html)"
         highlights:
           - >-
-            [**AutoScaffold**](https://arxiv.org/abs/2611.14515) (first author, under review):
+            [**AutoScaffold**](https://arxiv.org/abs/2611.14515) (first author, ICLR 2027):
             an AI-for-AI framework where a frozen teacher LLM reads the student's RL training experience,
             diagnoses its bottlenecks, and writes adaptive scaffolds (class-level strategies and instance-level hints)
             into the training prompts, with no human intervention. Evaluated without scaffolds, students trained with
@@ -28,7 +28,7 @@ cv:
             QuestA's math accuracy with about one-third of the training steps.
             **Joint work with JPMorgan AI Research.**
           - >-
-            [**Is One Layer Enough?**](https://arxiv.org/abs/2607.01232) (first author, under review):
+            [**Is One Layer Enough?**](https://arxiv.org/abs/2607.01232) (first author, ICLR 2027):
             an empirical study of RL training dynamics in LLMs. Showed that **training a single transformer layer
             can match or surpass full-parameter RL training** across seven models, four model families, and three
             RL algorithms (GRPO, Dr. GRPO, GiGPO). Identified that RL improvements concentrate in middle layers,
@@ -46,7 +46,7 @@ cv:
             Achieves SOTA on KernelBench Levels 1–3 while costing only $0.3 in API calls and 25 minutes on a single
             RTX 6000.
           - >-
-            [**CUDAHercules**](https://arxiv.org/abs/2605.08467) (under review):
+            [**CUDAHercules**](https://arxiv.org/abs/2605.08467) (ICLR 2027):
             co-developed a benchmark for hardware-aware, expert-level CUDA optimization that evaluates LLMs on
             real-world GPU programming tasks requiring a deep understanding of hardware architecture.
           - >-
