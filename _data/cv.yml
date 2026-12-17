@@ -10,6 +10,8 @@ cv:
     (1) **agentic RL and multi-agent systems** for real-world coding tasks such as GPU kernel optimization;
     (2) **recursive self-improvement** of the RL post-training loop itself, where the system refines its own
     scaffolds, rewards, data, and evaluation to keep pushing the capability frontier.
+    Hands-on experience with **agentic RL of a 32B model on 40 H200s** and **post-training a 70B foundation
+    model on 128 GPUs**.
 
   sections:
     Experience:
@@ -36,10 +38,11 @@ cv:
             decision-making tasks.
           - >-
             [**StitchCUDA**](https://arxiv.org/abs/2603.02637) (co-first author, ICML 2026):
-            a multi-agent workflow for end-to-end CUDA code generation and optimization, enhanced by rubric-based
-            agentic RL. Achieves SOTA in end-to-end CUDA code generation, with a **32B RL-trained model outperforming
-            GPT-5.2**, while avoiding reward hacking and significantly reducing rollout overhead by decomposing the
-            coding agent into atomic skills.
+            a multi-agent workflow for end-to-end CUDA code generation and optimization. **Trained a 32B model
+            with multi-turn, rubric-based agentic RL on 32 H200s**, with a separate 8-H200 agentic grader serving
+            rubric rewards; the model achieves SOTA in end-to-end CUDA code generation and **outperforms GPT-5.2**,
+            while avoiding reward hacking and significantly reducing rollout overhead by decomposing the coding
+            agent into atomic skills.
           - >-
             [**CudaForge**](https://arxiv.org/abs/2511.01884) (first author, under review):
             a simple, effective, and low-cost multi-agent workflow for CUDA kernel generation and optimization.
@@ -70,31 +73,40 @@ cv:
             models via DPO and iterative training, which improved robot performance across several tasks.
 
       - company: Machine Learning Group, Microsoft Research Asia
-        position: Research Assistant
+        position: Research Intern
         start_date: "2024-10"
         end_date: "2025-04"
         summary: "Mentor: [Zhong Li](https://www.microsoft.com/en-us/research/people/lzhong/)"
         highlights:
-          - "**Data mixing**: efficient LLM training by dynamically sampling from mixtures of NLP datasets."
-          - "**CoT data selection**: improved LLM math reasoning by selecting high-quality CoT data via LLM-as-a-Judge."
-          - "**Training dynamics**: analyzed training signals (e.g., loss) to better monitor and control the training process."
+          - >-
+            **Post-training data mixing**: studied how mixing code and math data affects post-training; under the
+            same total data budget, the mixed recipe **outperformed code-only training by 16.1%** on code and math.
+          - >-
+            **RL data curation**: selected the top 23% highest-quality math training data with LLM-as-a-Judge;
+            GRPO on this subset **outperformed GRPO on the full dataset by 11.7%**.
+          - >-
+            **Adaptive curriculum**: dynamically adjusted the training curriculum to the student model's current
+            capability, yielding denser learning signal and a **22.9% gain in math** at the same number of
+            training steps.
 
       - company: InternLM2 Team, Shanghai AI Lab
-        position: Research Assistant
+        position: Research Intern
         start_date: "2023-11"
         end_date: "2024-05"
         summary: "Mentor: [Yining Li](https://liyn.site/)"
         highlights:
           - >-
-            **SFT data selection**: proposed an efficient method to extract high-quality samples from InternLM2's SFT
-            dataset; fine-tuning on the top 10% highest-scoring examples outperformed training on the full
-            instruction dataset.
+            **Foundation-model post-training**: worked on post-training of InternLM2, a widely used open-source
+            foundation model; ran SFT of a **70B model end to end on a 128-GPU cluster**, from data construction
+            to multi-node training and evaluation.
+          - >-
+            **SFT data selection**: proposed an efficient method to extract high-quality samples from InternLM2's
+            SFT dataset; fine-tuning on the **top 10% highest-scoring examples outperformed training on the full
+            instruction dataset**. **Adopted in the released InternLM2.**
           - >-
             **Identity-attack robustness**: built a targeted fine-tuning dataset to strengthen the model's
             self-cognition, and introduced a benchmark to evaluate robustness to identity attacks.
-          - >-
-            **InternLM/InternLM2**: participated in the research and development of these widely used open-source
-            LLMs.
+            **Adopted in the released InternLM2.**
 
     Education:
       - institution: University of Minnesota
@@ -143,8 +155,12 @@ cv:
         details: NeurIPS 2026, ICML 2026, ICLR 2026, COLM 2026, CVPR 2025, CoRL 2025, NeurIPS 2024 Workshop
 
     Skills:
-      - name: Engineering
-        keywords: "Agentic RL / RLVR / rubric-based RL on the VeRL framework; agentic RL training of up to 32B models"
+      - name: Post-training & RL
+        keywords: "Agentic RL, RLVR, Rubric-based RL, SFT"
+      - name: Training & Inference Frameworks
+        keywords: "VeRL, FSDP, Megatron-LM, DeepSpeed, vLLM, SGLang, Ray"
+      - name: Scale
+        keywords: "Agentic RL of a 32B model on 32 H200s + 8 H200s for agentic grading; multi-node SFT of a 70B model on 128 GPUs"
       - name: Programming
         keywords: "Python, PyTorch, C/C++, CUDA"
       - name: Languages
